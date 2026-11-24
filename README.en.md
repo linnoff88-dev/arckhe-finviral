@@ -1,6 +1,6 @@
 # finviral
 
-[![finviral — Finance Radar](guia/assets/banner-en.jpg)](https://inematds.github.io/finviral/guia/en/)
+[![finviral — Finance Radar](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,11 +10,11 @@ finviral is a system that makes, on its own, short videos (9:16) about what Braz
 
 ## 📖 Usage guide
 
-Full guide (landing + step by step): **https://inematds.github.io/finviral/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/
 
 ## How it works
 
-1. **Collection:** lists the videos from the channels in `canais.json` (metadata only, yt-dlp), downloads the audio and transcribes it locally (inemavox, Whisper large-v3).
+1. **Collection:** lists the videos from the channels in `canais.json` (metadata only, yt-dlp), downloads the audio and transcribes it locally (ARCKHÉvox, Whisper large-v3).
 2. **Script:** `claude -p` (subscription, no API) reads the transcripts and writes three files:
    - `base.md`: every number, who said it, the video and the literal excerpt;
    - `roteiro.json`: lines and visuals;
@@ -27,7 +27,7 @@ Full guide (landing + step by step): **https://inematds.github.io/finviral/guia/
    - `motor/palco.html` is rendered frame by frame by Playwright, with counters, a chart, a controversy stamp, word-by-word captions and the source in every scene.
    - The avatar sits in the corner, with a soundtrack.
 6. **Publishing:** the video is published on YouTube Radar Viral (lives24) by `yt-pubx` (`auto/publicar.sh`) and always goes to bot v3 on Telegram, with the link. If the avatar fails, the photo version only goes to the bot.
-7. **Saturday and Sunday — the long 16:9:** after the short, "The week explained" (5 to 7 min, one chapter per influencer), with the animated scenes of explicavideo v2 and finance pieces (`motor/longo.html`, `auto/roteiro-longo.md`, `auto/checar.py --longo`, `auto/longo.sh`). The short says at the end that the full explanation is on INEMA TIA.
+7. **Saturday and Sunday — the long 16:9:** after the short, "The week explained" (5 to 7 min, one chapter per influencer), with the animated scenes of explicavideo v2 and finance pieces (`motor/longo.html`, `auto/roteiro-longo.md`, `auto/checar.py --longo`, `auto/longo.sh`). The short says at the end that the full explanation is on ARCKHÉ TIA.
 
 ## Schedule (systemd, user)
 
@@ -73,13 +73,13 @@ If another established, trustworthy name shows up in the spotlight, the system s
 - Only numbers that are in the transcript get in, with the source (channel, date, title) on screen. Not investment advice.
 - Elections and politics: the video reports what each one said, always attributed, without taking sides.
 - Speech in Nei's tone (informal "tu"), with numbers and years spelled out.
-- End: a comment hook and a CTA for AI agent management at inema.club.
+- End: a comment hook and a CTA for AI agent management at ARCKHÉ AI.
 - HeyGen only through the subscription studio. The plan change offer is always declined.
 
 ## Requirements
 
 - yt-dlp
-- inemavox (`~/projetos/inemavox`)
+- ARCKHÉvox (`~/projetos/ARCKHÉvox`)
 - cardshorts (Chatterbox voice `nei`)
 - Node with Playwright (`motor/node_modules` → link to the one in eventosextremospub)
 - ffmpeg

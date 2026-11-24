@@ -1,4 +1,4 @@
-﻿# finviral
+# finviral
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,7 +6,7 @@
 </div>
 
 
-[![finviral â€” Radar Financeiro](guia/assets/banner.jpg)](https://inematds.github.io/finviral/guia/)
+[![finviral â€” Radar Financeiro](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
@@ -16,11 +16,11 @@ O finviral Ã© um sistema que faz, sozinho, vÃ­deos curtos (9:16) sobre o que
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/finviral/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ## Como funciona
 
-1. **Coleta:** lista os vÃ­deos dos canais de `canais.json` (sÃ³ metadados, yt-dlp), baixa o Ã¡udio e transcreve localmente (inemavox, Whisper large-v3).
+1. **Coleta:** lista os vÃ­deos dos canais de `canais.json` (sÃ³ metadados, yt-dlp), baixa o Ã¡udio e transcreve localmente (ARCKHÉvox, Whisper large-v3).
 2. **Roteiro:** o `claude -p` (assinatura, sem API) lÃª as transcriÃ§Ãµes e grava trÃªs arquivos:
    - `base.md`: cada nÃºmero, quem disse, o vÃ­deo e o trecho literal;
    - `roteiro.json`: falas e visuais;
@@ -33,7 +33,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/finviral/g
    - O `motor/palco.html` Ã© renderizado quadro a quadro pelo Playwright, com contadores, grÃ¡fico, carimbo de polÃªmica, legenda palavra a palavra e fonte em toda cena.
    - O avatar fica no canto, com trilha.
 6. **PublicaÃ§Ã£o:** o vÃ­deo Ã© publicado no YouTube Radar Viral (lives24) pelo `yt-pubx` (`auto/publicar.sh`) e vai sempre ao bot v3 no Telegram, com o link. Se o avatar falhar, a versÃ£o com foto sÃ³ vai ao bot.
-7. **SÃ¡bado e domingo â€” o longo 16:9:** depois do curto, sai "A semana explicada" (5 a 7 min, um capÃ­tulo por influenciador), com as cenas animadas do explicavideo v2 e peÃ§as de finanÃ§as (`motor/longo.html`, `auto/roteiro-longo.md`, `auto/checar.py --longo`, `auto/longo.sh`). O curto avisa no fim que a explicaÃ§Ã£o completa estÃ¡ no INEMA TIA.
+7. **SÃ¡bado e domingo â€” o longo 16:9:** depois do curto, sai "A semana explicada" (5 a 7 min, um capÃ­tulo por influenciador), com as cenas animadas do explicavideo v2 e peÃ§as de finanÃ§as (`motor/longo.html`, `auto/roteiro-longo.md`, `auto/checar.py --longo`, `auto/longo.sh`). O curto avisa no fim que a explicaÃ§Ã£o completa estÃ¡ no ARCKHÉ TIA.
 
 ## Agenda (systemd, usuÃ¡rio)
 
@@ -79,13 +79,13 @@ Se aparecer em destaque outro nome consolidado e confiÃ¡vel, o sistema sugere 
 - SÃ³ entra nÃºmero que estÃ¡ na transcriÃ§Ã£o, com a fonte (canal, data, tÃ­tulo) na tela. NÃ£o Ã© recomendaÃ§Ã£o de investimento.
 - EleiÃ§Ã£o e polÃ­tica: o vÃ­deo relata o que cada um disse, sempre atribuÃ­do, sem tomar lado.
 - Fala no tom do Nei, tratando por "vocÃª", com nÃºmeros e anos por extenso.
-- Fim: gancho de comentÃ¡rio e CTA de gestÃ£o de agentes de IA no inema.club.
+- Fim: gancho de comentÃ¡rio e CTA de gestÃ£o de agentes de IA no ARCKHÉ AI.
 - HeyGen sÃ³ pelo estÃºdio da assinatura. A oferta de troca de plano Ã© sempre recusada.
 
 ## Requisitos
 
 - yt-dlp
-- inemavox (`~/projetos/inemavox`)
+- ARCKHÉvox (`~/projetos/ARCKHÉvox`)
 - cardshorts (voz Chatterbox `nei`)
 - Node com Playwright (`motor/node_modules` â†’ link para o do eventosextremospub)
 - ffmpeg

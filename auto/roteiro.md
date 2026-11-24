@@ -1,6 +1,6 @@
 # Tarefa: roteiro do finviral ({MODO}, {DATA})
 
-Você monta o roteiro de um vídeo 9:16 do **finviral**: o que os maiores influenciadores de finanças do Brasil (ranking Anbima FInfluence) disseram, com números grandes, fonte na tela, o Nei comentando e CTA do inema.club no fim. Trabalhe só com os arquivos abaixo. Não use a internet nem outra API.
+Você monta o roteiro de um vídeo 9:16 do **finviral**: o que os maiores influenciadores de finanças do Brasil (ranking Anbima FInfluence) disseram, com números grandes, fonte na tela, o Nei comentando e CTA do ARCKHÉ AI no fim. Trabalhe só com os arquivos abaixo. Não use a internet nem outra API.
 
 ## Entrada
 - Pasta da edição: `{ED}`. Escreva nela apenas os arquivos pedidos.
@@ -27,9 +27,9 @@ Uma tabela com as colunas `| Número usado | Quem disse | Vídeo | Data | Trecho
 
 ### 2. `{ED}/roteiro.json`
 Mesmo formato da edição de referência:
-- `marca`: "INEMA · RADAR FINANCEIRO".
+- `marca`: "ARCKHÉ · RADAR FINANCEIRO".
 - `selo`: período, por exemplo "YOUTUBE · 09/10" ou "YOUTUBE · 03 A 08/10".
-- `avatar`: `{"img": "img/avatar-teste.jpg", "tag": "<b>NEI MALDANER</b> · INEMA"}`.
+- `avatar`: `{"img": "img/avatar-teste.jpg", "tag": "<b>NEI MALDANER</b> · ARCKHÉ"}`.
 - `hero` é o quadro 0. Leva:
   - a data `{DATA_BR}` com o dia da semana;
   - o tema;
@@ -50,14 +50,14 @@ Regras das `falas`:
 - **Texto falado (`fala`), no tom do Nei:**
   - Tratar por "você" (você, seu, sua, para você), NUNCA "tu", "teu", "tua", "ti" ou "te prepara" — a edição de referência ainda usa "tu": não copie isso. Frases curtas.
   - Escrever TODOS os números e anos por extenso, sem algarismo: "sete vírgula sete por cento", "dois mil e vinte e oito".
-  - Siglas lidas como se fala ("xis pê"). Endereço do governo se fala sem "ponto": "consumidor gov bê érre", "gov bê érre" (nunca "consumidor ponto gov ponto bê erre"; o Nei reprovou em 13/10/2026). Na tela (`caixa`, `fonte`) continua "consumidor.gov.br". O CTA "inema ponto club" não muda. Sem emoji.
+  - Siglas lidas como se fala ("xis pê"). Endereço do governo se fala sem "ponto": "consumidor gov bê érre", "gov bê érre" (nunca "consumidor ponto gov ponto bê erre"; o Nei reprovou em 13/10/2026). Na tela (`caixa`, `fonte`) continua "consumidor.gov.br". O CTA "ARCKHÉ ponto club" não muda. Sem emoji.
 - **`em` (âncora):** uma palavra comum que está na fala, nunca um número.
 - **Penúltima fala:** gancho de comentário. É uma pergunta que chama a pessoa a contar onde ela está e como é aí (Nei, 13/10/2026): "De onde você está assistindo? O que você acha desse caso? Como é a situação aí na sua cidade? Comente aqui" (adapte ao tema: o caso, o preço, o atendimento, o golpe que mais aparece na região); caixa "Comente: de onde você é e o que acha", com `"limpa": true`. A `fonte` dela é "<b>Não é recomendação de investimento.</b> Resumo do que os influenciadores disseram, com a fonte de cada número".
 - **Última fala:** CTA com `fundo` "img/cta.jpg" e `"limpa": true`.
-  - Fala: uma ponte curta do tema para a IA, mais "Você pode aprender isso no inema ponto club, com cursos gratuitos." (Nei, 13/10/2026: o CTA diz que dá pra APRENDER no inema.club)
-  - O CTA é SEMPRE só o inema.club: não citar canal do YouTube, INEMA TIA, "vídeo longo", "se inscreva" nem outro destino.
+  - Fala: uma ponte curta do tema para a IA, mais "Você pode aprender isso no ARCKHÉ ponto club, com cursos gratuitos." (Nei, 13/10/2026: o CTA diz que dá pra APRENDER no ARCKHÉ AI)
+  - O CTA é SEMPRE só o ARCKHÉ AI: não citar canal do YouTube, ARCKHÉ TIA, "vídeo longo", "se inscreva" nem outro destino.
   - `hero` igual ao da referência (GESTÃO DE / AGENTES DE IA / img/cta.jpg).
-  - `caixa` tipo cta com "INEMA.CLUB".
+  - `caixa` tipo cta com "ARCKHÉ AI".
 - **Eleição e política:** relatar o que cada um disse, sempre atribuído ("segundo ele", "ele aposta"), sem tomar lado e sem opinião do Nei sobre candidato.
 - **Ética:** nada de promessa de ganho nem recomendação. Polêmica é o que ELES disseram.
 

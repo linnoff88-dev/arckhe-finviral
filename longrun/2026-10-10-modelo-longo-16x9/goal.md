@@ -1,7 +1,7 @@
 # Goal — modelo longo 16:9 do finviral (10/10/2026)
 
 Pedido do Nei: sábado e domingo, além do short 9:16, um vídeo LONGO 16:9 (5–7 min) explicando cada influenciador,
-para o canal INEMA TIA (lives2). Modelo próprio dentro do finviral, adaptando explicavideo v2 + eventosextremospub,
+para o canal ARCKHÉ TIA (lives2). Modelo próprio dentro do finviral, adaptando explicavideo v2 + eventosextremospub,
 que sirva para 16:9 e (depois) 9:16 diário. Todo conteúdo finviral → lives2. Entrega continua no bot v3 (Nei publica).
 
 ## Pronto quando (nível 3)
