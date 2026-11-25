@@ -6,44 +6,44 @@
 </div>
 
 
-[![finviral â€” Radar Financeiro](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
+[![finviral ê¢â¬â Radar Financeiro](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
 
-**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
+**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
-## O que Ã©
+## O que êÂ©
 
-O finviral Ã© um sistema que faz, sozinho, vÃ­deos curtos (9:16) sobre o que os maiores influenciadores de finanÃ§as do Brasil disseram nos vÃ­deos deles. Ele assiste aos vÃ­deos do YouTube por transcriÃ§Ã£o, separa os nÃºmeros, os fatos e as polÃªmicas, e monta um vÃ­deo com nÃºmeros grandes animados, a fonte de cada dado na tela e o Nei comentando (avatar). Serve para quem quer acompanhar o mercado em um minuto, sem recomendaÃ§Ã£o de investimento. Roda num computador com GPU, com a assinatura do Claude Code e do HeyGen.
+O finviral êÂ© um sistema que faz, sozinho, vêÂ­deos curtos (9:16) sobre o que os maiores influenciadores de finanêÂ§as do Brasil disseram nos vêÂ­deos deles. Ele assiste aos vêÂ­deos do YouTube por transcriêÂ§êÂ£o, separa os nêÂºmeros, os fatos e as polêÂªmicas, e monta um vêÂ­deo com nêÂºmeros grandes animados, a fonte de cada dado na tela e o Nei comentando (avatar). Serve para quem quer acompanhar o mercado em um minuto, sem recomendaêÂ§êÂ£o de investimento. Roda num computador com GPU, com a assinatura do Claude Code e do HeyGen.
 
-## ðŸ“– Guia de uso
+## ê°Å¸ââ Guia de uso
 
 Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ## Como funciona
 
-1. **Coleta:** lista os vÃ­deos dos canais de `canais.json` (sÃ³ metadados, yt-dlp), baixa o Ã¡udio e transcreve localmente (ARCKHÉvox, Whisper large-v3).
-2. **Roteiro:** o `claude -p` (assinatura, sem API) lÃª as transcriÃ§Ãµes e grava trÃªs arquivos:
-   - `base.md`: cada nÃºmero, quem disse, o vÃ­deo e o trecho literal;
+1. **Coleta:** lista os vêÂ­deos dos canais de `canais.json` (sêÂ³ metadados, yt-dlp), baixa o êÂ¡udio e transcreve localmente (ARCKHêvox, Whisper large-v3).
+2. **Roteiro:** o `claude -p` (assinatura, sem API) lêÂª as transcriêÂ§êÂµes e grava trêÂªs arquivos:
+   - `base.md`: cada nêÂºmero, quem disse, o vêÂ­deo e o trecho literal;
    - `roteiro.json`: falas e visuais;
-   - `legenda.txt`: o texto para aprovaÃ§Ã£o.
-3. **ConferÃªncia (`auto/checar.py`):** confere se cada trecho do `base.md` estÃ¡ de fato na transcriÃ§Ã£o. TambÃ©m confere se os nÃºmeros da fala estÃ£o por extenso, se as imagens existem, se o CTA estÃ¡ presente e se aparece "nÃ£o Ã© recomendaÃ§Ã£o". Se reprovar, o roteiro volta uma vez para correÃ§Ã£o. Se reprovar de novo, o vÃ­deo nÃ£o Ã© feito.
-4. **Avatar:** o HeyGen gera o avatar do Nei pelo estÃºdio (assinatura, sem API de geraÃ§Ã£o).
-   - O `motor/retempo.py` alinha a arte Ã  fala do avatar.
-   - Se o HeyGen falhar, sai a versÃ£o com a foto e a voz do Nei (Chatterbox).
-5. **VÃ­deo:**
-   - O `motor/palco.html` Ã© renderizado quadro a quadro pelo Playwright, com contadores, grÃ¡fico, carimbo de polÃªmica, legenda palavra a palavra e fonte em toda cena.
+   - `legenda.txt`: o texto para aprovaêÂ§êÂ£o.
+3. **ConferêÂªncia (`auto/checar.py`):** confere se cada trecho do `base.md` estêÂ¡ de fato na transcriêÂ§êÂ£o. TambêÂ©m confere se os nêÂºmeros da fala estêÂ£o por extenso, se as imagens existem, se o CTA estêÂ¡ presente e se aparece "nêÂ£o êÂ© recomendaêÂ§êÂ£o". Se reprovar, o roteiro volta uma vez para correêÂ§êÂ£o. Se reprovar de novo, o vêÂ­deo nêÂ£o êÂ© feito.
+4. **Avatar:** o HeyGen gera o avatar do Nei pelo estêÂºdio (assinatura, sem API de geraêÂ§êÂ£o).
+   - O `motor/retempo.py` alinha a arte êÂ  fala do avatar.
+   - Se o HeyGen falhar, sai a versêÂ£o com a foto e a voz do Nei (Chatterbox).
+5. **VêÂ­deo:**
+   - O `motor/palco.html` êÂ© renderizado quadro a quadro pelo Playwright, com contadores, grêÂ¡fico, carimbo de polêÂªmica, legenda palavra a palavra e fonte em toda cena.
    - O avatar fica no canto, com trilha.
-6. **PublicaÃ§Ã£o:** o vÃ­deo Ã© publicado no YouTube Radar Viral (lives24) pelo `yt-pubx` (`auto/publicar.sh`) e vai sempre ao bot v3 no Telegram, com o link. Se o avatar falhar, a versÃ£o com foto sÃ³ vai ao bot.
-7. **SÃ¡bado e domingo â€” o longo 16:9:** depois do curto, sai "A semana explicada" (5 a 7 min, um capÃ­tulo por influenciador), com as cenas animadas do explicavideo v2 e peÃ§as de finanÃ§as (`motor/longo.html`, `auto/roteiro-longo.md`, `auto/checar.py --longo`, `auto/longo.sh`). O curto avisa no fim que a explicaÃ§Ã£o completa estÃ¡ no ARCKHÉ TIA.
+6. **PublicaêÂ§êÂ£o:** o vêÂ­deo êÂ© publicado no YouTube Radar Viral (lives24) pelo `yt-pubx` (`auto/publicar.sh`) e vai sempre ao bot v3 no Telegram, com o link. Se o avatar falhar, a versêÂ£o com foto sêÂ³ vai ao bot.
+7. **SêÂ¡bado e domingo ê¢â¬â o longo 16:9:** depois do curto, sai "A semana explicada" (5 a 7 min, um capêÂ­tulo por influenciador), com as cenas animadas do explicavideo v2 e peêÂ§as de finanêÂ§as (`motor/longo.html`, `auto/roteiro-longo.md`, `auto/checar.py --longo`, `auto/longo.sh`). O curto avisa no fim que a explicaêÂ§êÂ£o completa estêÂ¡ no ARCKHê TIA.
 
-## Agenda (systemd, usuÃ¡rio)
+## Agenda (systemd, usuêÂ¡rio)
 
 | Quando | Rodada | O que sai |
 |---|---|---|
-| Segunda a sexta, 02:00 | `diario` | 40â€“60 s com o que eles publicaram ontem e anteontem |
-| SÃ¡bado, 02:00 | `semanal` | 90 s a 2 min: balanÃ§o da semana + longo 16:9 "A semana explicada" (5â€“7 min) |
+| Segunda a sexta, 02:00 | `diario` | 40ê¢â¬â60 s com o que eles publicaram ontem e anteontem |
+| SêÂ¡bado, 02:00 | `semanal` | 90 s a 2 min: balanêÂ§o da semana + longo 16:9 "A semana explicada" (5ê¢â¬â7 min) |
 | Domingo, 02:00 | `domingo` | ~90 s: o que eles esperam para a semana que vem + longo 16:9 explicado |
 
-O bot v3 sempre recebe uma de trÃªs coisas: o vÃ­deo (com o link do lives24), "sem pauta" (dia fraco nÃ£o vira vÃ­deo) ou "falhou em X".
+O bot v3 sempre recebe uma de trêÂªs coisas: o vêÂ­deo (com o link do lives24), "sem pauta" (dia fraco nêÂ£o vira vêÂ­deo) ou "falhou em X".
 
 ```bash
 cp systemd/finviral-* ~/.config/systemd/user/ && systemctl --user daemon-reload
@@ -54,12 +54,12 @@ systemctl --user list-timers 'finviral-*'
 ## Avulso (fora da agenda)
 
 ```bash
-auto/rodar.sh diario 2026-10-09          # rodada de um dia especÃ­fico
+auto/rodar.sh diario 2026-10-09          # rodada de um dia especêÂ­fico
 SEM_AVATAR=1 SEM_BOT=1 auto/rodar.sh semanal   # teste: sem HeyGen e sem enviar
 echo "2026-10-17 diario" >> auto/pular.txt     # pular uma rodada
 ```
 
-Para uma ediÃ§Ã£o feita Ã  mÃ£o (como `edicoes/2026-10-09-semana`):
+Para uma ediêÂ§êÂ£o feita êÂ  mêÂ£o (como `edicoes/2026-10-09-semana`):
 
 ```bash
 E=edicoes/<data>-<slug>
@@ -69,31 +69,31 @@ motor/avatar_heygen.sh $E FINVIRAL-<titulo> && python3 motor/gerar_cena.py $E --
 
 ## Influenciadores
 
-A lista fica em `canais.json`, com `"ativo": false` para pausar. Hoje Ã© o Top 10 do ranking Anbima FInfluence (10Âª ediÃ§Ã£o): Bruno Perini, Economista Sincero, Ricardo Amorim, O Primo Rico, Hermann Greb, CafÃ© com Ferri, Pablo Spyer, Primo Pobre, Nathalia Arcuri (Me Poupe!) e Tiago Reis.
+A lista fica em `canais.json`, com `"ativo": false` para pausar. Hoje êÂ© o Top 10 do ranking Anbima FInfluence (10êÂª ediêÂ§êÂ£o): Bruno Perini, Economista Sincero, Ricardo Amorim, O Primo Rico, Hermann Greb, CafêÂ© com Ferri, Pablo Spyer, Primo Pobre, Nathalia Arcuri (Me Poupe!) e Tiago Reis.
 
-Se aparecer em destaque outro nome consolidado e confiÃ¡vel, o sistema sugere a inclusÃ£o na mensagem do bot. Nome emergente nunca entra, e a inclusÃ£o sÃ³ acontece com o ok do Nei.
+Se aparecer em destaque outro nome consolidado e confiêÂ¡vel, o sistema sugere a inclusêÂ£o na mensagem do bot. Nome emergente nunca entra, e a inclusêÂ£o sêÂ³ acontece com o ok do Nei.
 
-## Regras de cada vÃ­deo
+## Regras de cada vêÂ­deo
 
-- Quadro 0 cheio: data dd/mm/aaaa e o nÃºmero mais forte.
-- SÃ³ entra nÃºmero que estÃ¡ na transcriÃ§Ã£o, com a fonte (canal, data, tÃ­tulo) na tela. NÃ£o Ã© recomendaÃ§Ã£o de investimento.
-- EleiÃ§Ã£o e polÃ­tica: o vÃ­deo relata o que cada um disse, sempre atribuÃ­do, sem tomar lado.
-- Fala no tom do Nei, tratando por "vocÃª", com nÃºmeros e anos por extenso.
-- Fim: gancho de comentÃ¡rio e CTA de gestÃ£o de agentes de IA no ARCKHÉ AI.
-- HeyGen sÃ³ pelo estÃºdio da assinatura. A oferta de troca de plano Ã© sempre recusada.
+- Quadro 0 cheio: data dd/mm/aaaa e o nêÂºmero mais forte.
+- SêÂ³ entra nêÂºmero que estêÂ¡ na transcriêÂ§êÂ£o, com a fonte (canal, data, têÂ­tulo) na tela. NêÂ£o êÂ© recomendaêÂ§êÂ£o de investimento.
+- EleiêÂ§êÂ£o e polêÂ­tica: o vêÂ­deo relata o que cada um disse, sempre atribuêÂ­do, sem tomar lado.
+- Fala no tom do Nei, tratando por "vocêÂª", com nêÂºmeros e anos por extenso.
+- Fim: gancho de comentêÂ¡rio e CTA de gestêÂ£o de agentes de IA no ARCKHê AI.
+- HeyGen sêÂ³ pelo estêÂºdio da assinatura. A oferta de troca de plano êÂ© sempre recusada.
 
 ## Requisitos
 
 - yt-dlp
-- ARCKHÉvox (`~/projetos/ARCKHÉvox`)
+- ARCKHêvox (`~/projetos/ARCKHêvox`)
 - cardshorts (voz Chatterbox `nei`)
-- Node com Playwright (`motor/node_modules` â†’ link para o do eventosextremospub)
+- Node com Playwright (`motor/node_modules` ê¢â â link para o do eventosextremospub)
 - ffmpeg
 - `claude` (Claude Code logado na assinatura)
 - Xvfb `:99` e o perfil do HeyGen do explicavideos
 - bot v3 (`refazvideo/ferramentas/enviar_bot_v3.mjs`)
 
-LicenÃ§a MIT. O conteÃºdo citado pertence aos canais de origem, sempre creditados na tela.
+LicenêÂ§a MIT. O conteêÂºdo citado pertence aos canais de origem, sempre creditados na tela.
 
 ---
 

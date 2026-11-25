@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Portão antes do render: confere roteiro.json e base.md de uma edição gerada pela automação.
+"""Portêo antes do render: confere roteiro.json e base.md de uma ediçêo gerada pela automaçêo.
 uso: auto/checar.py <pasta-da-edicao> [pasta-tx] [--longo]
-Sai 0 se ok; 1 com a lista de problemas (o vídeo não é feito nem enviado)."""
+Sai 0 se ok; 1 com a lista de problemas (o vídeo nêo é feito nem enviado)."""
 import json, os, re, sys, unicodedata
 from pathlib import Path
 
@@ -42,13 +42,13 @@ for l in linhas:
         continue
     t = TX / vid / "transcript.txt"
     if not t.exists():
-        erros.append(f"base.md: {vid} sem transcrição")
+        erros.append(f"base.md: {vid} sem transcriçêo")
         continue
     alvo = n(t.read_text())
     for tr in trechos:
         partes = [p for p in re.split(r"\.\.\.|…", tr) if len(p.strip()) > 8]
         if not all(n(p) in alvo for p in partes):
-            erros.append(f"base.md: trecho NÃO está no transcript de {vid}: \"{tr[:80]}\"")
+            erros.append(f"base.md: trecho NêO está no transcript de {vid}: \"{tr[:80]}\"")
 
 # curto = resumo dos dez com pelo menos 5 assuntos (Nei, 13/10/2026): conta os vídeos distintos do base.md.
 # MIN_ASSUNTOS vem do rodar.sh (menor só quando o período teve menos vídeos transcritos).
@@ -65,7 +65,7 @@ if not LONGO:
     if len(nass) < MIN_ASS:
         erros.append(f"{len(nass)} falas com \"assunto\" (a 1ª fala de cada assunto; mínimo {MIN_ASS})")
     if any(len(a) > 24 for a in nass):
-        erros.append("\"assunto\" com mais de 24 letras (não cabe no cartão)")
+        erros.append("\"assunto\" com mais de 24 letras (nêo cabe no cartêo)")
 
 # roteiro.json
 try:
@@ -82,7 +82,7 @@ if LONGO:
         erros.append(f"{len(caps)} capítulos (mínimo 4: abertura, 2+ influenciadores, fecho)")
     s0 = (F[0].get("shots") or [{}])[0] if F else {}
     if not (s0.get("type") == "hook" and s0.get("at") == "@start" and s0.get("capa")):
-        erros.append("f1 não abre com a capa (hook capa em @start)")
+        erros.append("f1 nêo abre com a capa (hook capa em @start)")
 elif not R.get("hero"):
     erros.append("sem hero (quadro 0)")
 vistos = set()
@@ -102,7 +102,7 @@ for f in F:
             erros.append(f"{fid}: âncora '{a}' com número")
     if LONGO:
         if f.get("cap") not in caps:
-            erros.append(f"{fid}: capítulo '{f.get('cap')}' não existe")
+            erros.append(f"{fid}: capítulo '{f.get('cap')}' nêo existe")
         alvo_fala = " " + n(fala) + " "
         def deixas(x):
             if isinstance(x, dict):
@@ -120,7 +120,7 @@ for f in F:
             if re.search(r"\d", d) or set(n(d.split("#")[0]).split()) & NUMERAIS:
                 erros.append(f"{fid}: deixa '{d}' com número (o Whisper escreve em algarismo; usar palavra comum)")
             elif " " + n(d.split("#")[0]) + " " not in alvo_fala:
-                erros.append(f"{fid}: deixa '{d}' não está na fala")
+                erros.append(f"{fid}: deixa '{d}' nêo está na fala")
     for img in re.findall(r"img/[\w.-]+", json.dumps(f)):
         if not (E / img).exists():
             erros.append(f"{fid}: imagem ausente {img}")
@@ -136,11 +136,11 @@ if not LONGO and F and R.get("hero") and any(F[0].get(k) for k in ("numero", "fi
     erros.append("f1 com numero/ficha/caixa/carimbo por cima do hero (o número já está no hero)")
 if F and "ARCKHÉ" not in F[-1].get("fala", "").lower():
     erros.append("última fala sem CTA do ARCKHÉ")
-if "recomendação de investimento" not in json.dumps(R, ensure_ascii=False):
-    erros.append("falta 'Não é recomendação de investimento'")
+if "recomendaçêo de investimento" not in json.dumps(R, ensure_ascii=False):
+    erros.append("falta 'Nêo é recomendaçêo de investimento'")
 palavras = sum(len(f.get("fala", "").split()) for f in F)
 if not LONGO and palavras > 420:
-    erros.append(f"{palavras} palavras (curto: até 420, senão passa de 3 min e deixa de ser Short)")
+    erros.append(f"{palavras} palavras (curto: até 420, senêo passa de 3 min e deixa de ser Short)")
 if LONGO and not 650 <= palavras <= 1150:
     erros.append(f"{palavras} palavras (longo: 650 a 1150, ≈ 5 a 7 min)")
 print(f"{len(F)} falas · {palavras} palavras · {len(linhas)} fatos no base.md")

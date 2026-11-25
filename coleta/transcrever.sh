@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Baixa só o áudio (inemavox) e transcreve local (Whisper) cada id da lista.
-# uso: transcrever.sh id1 id2 ...   -> $TX/<id>/transcript.txt  (TX padrão: ~/projetos/output/finviral/coleta/tx, fora do repo)
+# uso: transcrever.sh id1 id2 ...   -> $TX/<id>/transcript.txt  (TX padrêo: ~/projetos/output/finviral/coleta/tx, fora do repo)
 set -uo pipefail
 TX="${TX:-$HOME/projetos/output/finviral/coleta/tx}"
 VOX="$HOME/projetos/inemavox"
@@ -18,7 +18,7 @@ for id in "$@"; do
   [ -z "$A" ] && { echo "sem audio $id"; continue; }
   echo "== $id transcrevendo $(date +%T) $A"
   GPU_ESPERA_MIN="${GPU_ESPERA_MIN:-45}" bash "$VAGA" gpu "$M-whisper" python3 transcrever_v1.py --in "$A" --outdir "$D" --whisper-model "$MODELO" --src pt > "$D/tx.log" 2>&1; rc=$?
-  [ "$rc" = 75 ] && { echo "máquina ocupada: a vaga gpu não abriu a tempo para o Whisper ($id)"; exit 75; }
+  [ "$rc" = 75 ] && { echo "máquina ocupada: a vaga gpu nêo abriu a tempo para o Whisper ($id)"; exit 75; }
   [ "$rc" = 0 ] || echo "falhou tx $id"
 done
 echo "fim $(date +%T)"
