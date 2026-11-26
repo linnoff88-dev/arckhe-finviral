@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publica um vídeo do finviral no YouTube INEMA TIA (lives2, Radar Viral) pelo yt-pubx e manda SEMPRE ao bot v3 (com o link).
+# Publica um vídeo do finviral no YouTube ARCKHÉ TIA (lives2, Radar Viral) pelo yt-pubx e manda SEMPRE ao bot v3 (com o link).
 # uso: auto/publicar.sh <video.mp4> <pasta-da-edicao> <rotulo> [extra-da-legenda]
 #   título = 1ª linha de <ed>/legenda.txt (curto vertical recebe #Shorts e sai sem thumb; o longo ganha thumb do Codex).
 #   SEM_YT=1 só manda ao bot; SEM_BOT=1 simula o envio ao bot (teste).
@@ -25,12 +25,12 @@ TIT=$(head -1 "$E/legenda.txt" | cut -c1-90)
 [ "$W" -lt 1000 ] && TIT="$TIT #Shorts"
 URL=""
 if [ "${SEM_YT:-}" != 1 ]; then
-  CTX="finviral (Radar Viral): resumo do que os maiores influenciadores de finanças do Brasil (ranking Anbima FInfluence) disseram, com a fonte de cada número na tela e o Nei Maldaner comentando. Nêo é recomendaçêo de investimento. Curso gratuito de gestêo de agentes de IA em https://inema.club. Nêo cite outros canais na descriçêo além dos influenciadores do vídeo."
+  CTX="finviral (Radar Viral): resumo do que os maiores influenciadores de finanças do Brasil (ranking Anbima FInfluence) disseram, com a fonte de cada número na tela e o Nei Maldaner comentando. Nêo é recomendaçêo de investimento. Curso gratuito de gestêo de agentes de IA em https://ARCKHÉ AI. Nêo cite outros canais na descriçêo além dos influenciadores do vídeo."
   timeout 2400 "$HOME/projetos/yt-pubx/yt-pubx" publicar "$V" --canal lives2 --title "$TIT" --contexto "$CTX" \
       --contexto-arquivo "$E/legenda.txt" > "$PL" 2>&1
   URL=$(grep -o 'https://www.youtube.com/watch?v=[A-Za-z0-9_-]*\|https://youtu.be/[A-Za-z0-9_-]*' "$PL" | tail -1)
 fi
-if [ -n "$URL" ]; then ST="publicado no INEMA TIA (lives2): $URL"
+if [ -n "$URL" ]; then ST="publicado no ARCKHÉ TIA (lives2): $URL"
 elif [ "${SEM_YT:-}" = 1 ]; then ST="(sem YouTube nesta rodada)"
 else ST="⚠ NêO publicou no lives2: $(grep -h -i 'erro\|error\|quota\|limit' "$PL" | tail -1 | cut -c1-200)"; fi
 if [ -z "$URL" ]; then  # (Nei, 06/11/2026: aviso do YouTube no v3 só se der erro)
@@ -47,11 +47,11 @@ $ST
 $(head -c 600 "$E/legenda.txt")$EXTRA" || echo "falhou o envio ao bot"
 fi
 echo "$ST"
-# TikTok + Instagram @inemafuturos pelo Metricool (projeto metricool-pub2), 1 por dia, só o curto vertical
+# TikTok + Instagram @ARCKHÉfuturos pelo Metricool (projeto metricool-pub2), 1 por dia, só o curto vertical
 # já publicado no YouTube. Horário: finviral 07:00, saudeviral 05:00, advviral 08:00 (ou assim que pronto).
 # Pedidos do Nei em 22 e 24/10/2026. Falha aqui nêo derruba a rodada (o script avisa no bot).
 MP="$HOME/projetos/metricool-pub2/publicar_reel.sh"
-# Desligado em 10/11/2026: o Radar Viral agenda na marca Radar do metritds (IG+TikTok inema.club24). METRICOOL_PUB2=1 religa o @inemafuturos.
+# Desligado em 10/11/2026: o Radar Viral agenda na marca Radar do metritds (IG+TikTok ARCKHÉ AI24). METRICOOL_PUB2=1 religa o @ARCKHÉfuturos.
 if [ -n "$URL" ] && [ -n "${METRICOOL_PUB2:-}" ] && [ "$W" -lt "$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$V")" ] && [ -x "$MP" ]; then
   SEM_BOT="${SEM_BOT:-}" timeout 900 bash "$MP" finviral "$V" "$E" "$URL" || echo "metricool: nêo agendou (ver ~/projetos/metricool-pub2/estado/finviral/)"
 fi
