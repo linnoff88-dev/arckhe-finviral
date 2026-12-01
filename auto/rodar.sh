@@ -10,7 +10,7 @@
 set -uo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 MODO="${1:?modo: diario|semanal|domingo}"; DIA="${2:-$(date +%F)}"
-TX="${TX:-$HOME/projetos/output/finviral/coleta/tx}"
+TX="${TX:-$HOME/projetos/output/arckhe-finviral/coleta/tx}"
 MAXDUR="${MAXDUR:-4500}"   # nêo transcreve vídeo/live acima de 75 min
 BOT="$HOME/projetos/refazvideo/ferramentas/enviar_bot_v3.mjs"
 DRY=""; [ "${SEM_BOT:-}" = 1 ] && DRY=--dry-run

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Baixa só o áudio (ARCKHÉvox) e transcreve local (Whisper) cada id da lista.
-# uso: transcrever.sh id1 id2 ...   -> $TX/<id>/transcript.txt  (TX padrêo: ~/projetos/output/finviral/coleta/tx, fora do repo)
+# uso: transcrever.sh id1 id2 ...   -> $TX/<id>/transcript.txt  (TX padrêo: ~/projetos/output/arckhe-finviral/coleta/tx, fora do repo)
 set -uo pipefail
-TX="${TX:-$HOME/projetos/output/finviral/coleta/tx}"
+TX="${TX:-$HOME/projetos/output/arckhe-finviral/coleta/tx}"
 VOX="$HOME/projetos/ARCKHÉvox"
 MODELO="${MODELO:-large-v3}"
 # Whisper na vaga gpu da máquina (motor/vaga.sh → wifi/scripts/fila-vaga, 09/11/2026); o download fica fora da vaga.

@@ -112,9 +112,38 @@ body{perspective:2600px}
 #radar .ds{display:flex;gap:12px;margin-top:20px;justify-content:center}
 #radar .ds i{width:46px;height:10px;border-radius:6px;background:rgba(255,255,255,.25)}
 #radar .ds i.on{background:var(--amb)}
+
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
 </style><script>
 function encherMarca(){const m=document.getElementById('marca');const ajusta=()=>{m.style.fontSize='84px';const w=m.parentElement.clientWidth;const s=m.scrollWidth;if(s>0)m.style.fontSize=Math.min(120,84*w/s).toFixed(1)+'px';};ajusta();(document.fonts&&document.fonts.load?document.fonts.load('900 84px Inter').then(ajusta):0);}
 </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <div id="pagina">

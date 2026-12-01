@@ -58,7 +58,36 @@ html,body{width:1920px;height:1080px}
 .fv-graf{position:absolute;left:110px;top:300px;width:1250px;height:460px}
 .fv-graf .rot{position:absolute;left:0;top:-80px;font-family:"MontX";font-size:34px;color:#c9d4e6}
 .fv-carimbo{position:absolute;left:880px;top:560px;border:9px solid;border-radius:16px;padding:12px 28px;font-family:"MontBlack";font-size:82px;letter-spacing:.04em;background:rgba(5,7,13,.6)}
-</style></head>
+
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
 <body>
 <div id="root" data-composition-id="main">
  <div id="bg" class="full"><div class="bg-grad"></div><div id="bg-grid-wrap"><div id="bg-grid" style="transform:rotateX(62deg)"></div></div><svg id="stars" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div class="vignette"></div></div>

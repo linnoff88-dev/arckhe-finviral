@@ -53,5 +53,5 @@ echo "$ST"
 MP="$HOME/projetos/metricool-pub2/publicar_reel.sh"
 # Desligado em 10/11/2026: o Radar Viral agenda na marca Radar do metritds (IG+TikTok ARCKHÉ AI24). METRICOOL_PUB2=1 religa o @ARCKHÉfuturos.
 if [ -n "$URL" ] && [ -n "${METRICOOL_PUB2:-}" ] && [ "$W" -lt "$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$V")" ] && [ -x "$MP" ]; then
-  SEM_BOT="${SEM_BOT:-}" timeout 900 bash "$MP" finviral "$V" "$E" "$URL" || echo "metricool: nêo agendou (ver ~/projetos/metricool-pub2/estado/finviral/)"
+  SEM_BOT="${SEM_BOT:-}" timeout 900 bash "$MP" finviral "$V" "$E" "$URL" || echo "metricool: nêo agendou (ver ~/projetos/metricool-pub2/estado/arckhe-finviral/)"
 fi

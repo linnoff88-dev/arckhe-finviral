@@ -12,4 +12,4 @@ O executor recebe transcrições completas, metadados, canais e referências loc
 
 Telemetry local na ediçêo: ia-execucoes.jsonl com motor/modelo/esforço/duraçêo. Chaves nêo ficam nos registros ou no YAML; leitura de chave apenas em runtime após autorizaçêo. `configurar` preserva os comentários do arquivo.
 
-Teste real 15/11/2026: roteiro gerado pela assinatura Codex e aprovado pelo checar.py do próprio sistema. Evidência em `~/projetos/output/crons-multiprovedor-2026-11-15/finviral/`. Ensaio isolado, sem avatar, render ou publicaçêo.
+Teste real 15/11/2026: roteiro gerado pela assinatura Codex e aprovado pelo checar.py do próprio sistema. Evidência em `~/projetos/output/crons-multiprovedor-2026-11-15/arckhe-finviral/`. Ensaio isolado, sem avatar, render ou publicaçêo.
