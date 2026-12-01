@@ -1,6 +1,6 @@
 # finviral
 
-[![finviral — Radar Financeiro](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-finviral/guia/)
+[![finviral — Radar Financeiro](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-finviral/guia/index.html)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
