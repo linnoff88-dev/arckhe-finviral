@@ -1,6 +1,6 @@
 # finviral
 
-[![finviral — Finance Radar](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/
+[![finviral — Finance Radar](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-finviral/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ finviral is a system that makes, on its own, short videos (9:16) about what Braz
 
 ## 📖 Usage guide
 
-Full guide (landing + step by step): **https://linnoff88-dev.github.io/
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-finviral/
 
 ## How it works
 

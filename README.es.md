@@ -1,6 +1,6 @@
 # finviral
 
-[![finviral — Radar Financiero](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/
+[![finviral — Radar Financiero](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-finviral/
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ finviral es un sistema que hace, por sí solo, videos cortos (9:16) sobre lo que
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-finviral/
 
 ## Cómo funciona
 
