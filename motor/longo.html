@@ -1,106 +1,35 @@
-<!doctype html>
-<html lang="pt-BR"><head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8">
-<!-- finviral LONGO 16:9 — cenas do explicavideo v2 (motor/v2, cópia do runtime 2.7.7) + peças de finanças
-     (motor/v2/finviral-v2.js), render quadro a quadro como o eventosextremospub (render(t) → screenshot). -->
-<link rel="stylesheet" href="v2/v2.css">
-<script src="v2/gsap.min.js"></script><script src="v2/CustomEase.min.js"></script><script src="v2/v2.js"></script>
-<script src="v2/finviral-v2.js"></script>
-<script src="https://linnoff88-dev.github.io/arckhe-finviral/motor/"></script>
-<style>
-html,body{width:1920px;height:1080px}
-#root{width:1920px;height:1080px}
-.v2-scene{display:none}
-/* avatar: o vídeo do HeyGen entra por cima no ffmpeg (1478,36 · 406×228); aqui só a moldura e a foto da prévia */
-#pipf{position:absolute;left:1478px;top:36px;width:406px;height:228px;border-radius:22px;overflow:hidden;z-index:30;background:#0b0f14 center 22%/cover no-repeat;
- box-shadow:0 0 0 3px rgba(255,182,56,.7),0 18px 60px rgba(0,0,0,.6)}
-#piptag{position:absolute;left:1478px;top:272px;width:406px;z-index:30;font-family:"Mono";font-size:17px;letter-spacing:.18em;color:var(--dim);text-align:right}
-#piptag b{color:var(--amber);font-weight:400}
-/* marca no canto de baixo à direita */
-#marca{position:absolute;right:36px;bottom:30px;z-index:30;font-family:"Mono";font-size:16px;letter-spacing:.22em;color:var(--dim);text-align:right}
-#marca b{color:var(--amber);font-weight:400}
-/* fonte do dado: sempre na tela quando a fala cita alguém */
-#fonte{position:absolute;left:90px;top:1030px;width:1330px;z-index:35;font-family:"MontX";font-size:19px;color:#aab6cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}
-#fonte b{color:#eef3ff}
-/* legenda karaokê numa linha (encolhe até caber) */
-#leg{position:absolute;left:90px;top:966px;width:1330px;z-index:40;text-align:center;font-family:"MontBlack";font-size:42px;line-height:1.15;white-space:nowrap;text-transform:uppercase;text-shadow:0 3px 16px rgba(0,0,0,.95)}
-#leg span{margin:0 .18em}
-/* troca de capítulo: tela limpa + nome grande (lição 09/10) */
-#capit{position:absolute;inset:0;z-index:60;background:#030407;opacity:0;display:flex;flex-direction:column;justify-content:center;padding-left:150px}
-#capit .ft{display:none}
-#capit .k{position:relative;font-family:"Mono";font-size:30px;letter-spacing:.3em;color:var(--amber)}
-#capit .n{position:relative;font-family:"MontBlack";font-size:150px;line-height:1;margin-top:18px;letter-spacing:-.01em}
-#capit .s{position:relative;font-family:"MontX";font-size:38px;color:#c9d4e6;margin-top:22px}
-#capit .bar{position:relative;width:220px;height:8px;background:var(--amber);margin-top:34px;transform-origin:0 0}
-/* peças de finanças */
-.fv-capbg{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.16) saturate(1.1) blur(8px)}
-.fv-capa{position:absolute;left:90px;top:70px;width:1330px}
-.fv-capa .dt{display:inline-block;background:#fff;color:#05070d;font-family:"MontBlack";font-size:40px;padding:8px 22px;border-radius:12px;margin-bottom:22px}
-.fv-capa .ln{font-family:"MontBlack";line-height:.98;letter-spacing:-.01em;white-space:nowrap}
-.fv-capa .sb{font-family:"MontX";font-size:38px;line-height:1.25;margin-top:20px;color:#dfe6f2}
-.fv-capa .rostos{display:flex;gap:18px;margin-top:34px}
-.fv-capa .rostos div{width:246px;height:138px;border-radius:14px;background:center/cover;border:3px solid rgba(255,255,255,.75);box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.fv-thumb{position:absolute;left:90px;top:230px;width:720px;height:405px;border-radius:22px;background:center/100% no-repeat #111;border:4px solid var(--amber);box-shadow:0 24px 70px rgba(0,0,0,.6)}
-.fv-ftx{position:absolute;left:860px;top:290px;width:560px}
-.fv-ftx .rk{font-family:"Mono";font-size:26px;letter-spacing:.2em;color:var(--amber)}
-.fv-ftx .nm{font-family:"MontBlack";line-height:1.02;margin-top:12px}
-.fv-ftx .cn{font-family:"MontX";font-size:28px;line-height:1.35;color:#c9d4e6;margin-top:18px}
-.fv-nk{position:absolute;left:90px;top:250px;width:1330px;font-family:"Mono";font-size:30px;letter-spacing:.2em;color:#ffb3ad;text-transform:uppercase}
-.fv-nn{position:absolute;left:84px;top:300px;font-family:"MontBlack";font-size:230px;line-height:1;white-space:nowrap;transform-origin:0 50%}
-.fv-nn small{font-size:.4em;margin-left:14px}
-.fv-nn i{font-style:normal;font-size:.45em;margin-right:12px;vertical-align:.25em}
-.fv-nn .seta{font-family:"MontX";font-size:.55em;margin-left:20px;vertical-align:.2em}
-.fv-nl{position:absolute;left:90px;top:580px;width:1300px;font-family:"MontX";font-size:44px;line-height:1.25}
-.fv-cit{position:absolute;left:90px;top:210px;width:1330px;min-height:420px;box-sizing:border-box;padding:40px 48px;border-radius:24px;background:var(--panel);border:1.5px solid var(--line);border-left:10px solid var(--amber)}
-.fv-cit .k{font-family:"Mono";font-size:22px;letter-spacing:.24em;color:var(--amber)}
-.fv-cit .q{font-family:"MontX";line-height:1.28;margin-top:18px}
-.fv-cit .q:before{content:"“";color:var(--amber);font-family:"MontBlack";font-size:1.6em;line-height:0;vertical-align:-.42em;margin-right:8px}
-.fv-cit .w{font-family:"Mono";font-size:22px;color:var(--dim);margin-top:26px;letter-spacing:.06em}
-.fv-graf{position:absolute;left:110px;top:300px;width:1250px;height:460px}
-.fv-graf .rot{position:absolute;left:0;top:-80px;font-family:"MontX";font-size:34px;color:#c9d4e6}
-.fv-carimbo{position:absolute;left:880px;top:560px;border:9px solid;border-radius:16px;padding:12px 28px;font-family:"MontBlack";font-size:82px;letter-spacing:.04em;background:rgba(5,7,13,.6)}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
-<div id="root" data-composition-id="main">
- <div id="bg" class="full"><div class="bg-grad"></div><div id="bg-grid-wrap"><div id="bg-grid" style="transform:rotateX(62deg)"></div></div><svg id="stars" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div class="vignette"></div></div>
- <div id="cenas"></div>
- <div id="pipf"></div><div id="piptag"><b>NEI MALDANER</b> · ARCKHÉ</div>
- <div id="marca"></div>
- <div id="fonte"></div>
- <div id="leg"></div>
- <div id="capit"><div class="ft"></div><div class="k"></div><div class="n"></div><div class="s"></div><div class="bar"></div></div>
-</div>
-<script>
-const C = window.CENA;
+<!doctype html> <html lang="pt-BR"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"> <link rel="stylesheet" href="v2/v2.css"> <script src="v2/gsap.min.js"></script><script src="v2/CustomEase.min.js"></script><script src="v2/v2.js"></script> <script src="v2/finviral-v2.js"></script> <script src="https://linnoff88-dev.github.io/arckhe-finviral/motor/"></script> <style>body,html{width:1920px;height:1080px}#root{width:1920px;height:1080px}.v2-scene{display:none}#pipf{position:absolute;left:1478px;top:36px;width:406px;height:228px;border-radius:22px;overflow:hidden;z-index:30;background:#0b0f14 center 22%/cover no-repeat;box-shadow:0 0 0 3px rgba(255,182,56,.7),0 18px 60px rgba(0,0,0,.6)}#piptag{position:absolute;left:1478px;top:272px;width:406px;z-index:30;font-family:Mono;font-size:17px;letter-spacing:.18em;color:var(--dim);text-align:right}#piptag b{color:var(--amber);font-weight:400}#marca{position:absolute;right:36px;bottom:30px;z-index:30;font-family:Mono;font-size:16px;letter-spacing:.22em;color:var(--dim);text-align:right}#marca b{color:var(--amber);font-weight:400}#fonte{position:absolute;left:90px;top:1030px;width:1330px;z-index:35;font-family:MontX;font-size:19px;color:#aab6cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}#fonte b{color:#eef3ff}#leg{position:absolute;left:90px;top:966px;width:1330px;z-index:40;text-align:center;font-family:MontBlack;font-size:42px;line-height:1.15;white-space:nowrap;text-transform:uppercase;text-shadow:0 3px 16px rgba(0,0,0,.95)}#leg span{margin:0 .18em}#capit{position:absolute;inset:0;z-index:60;background:#030407;opacity:0;display:flex;flex-direction:column;justify-content:center;padding-left:150px}#capit .ft{display:none}#capit .k{position:relative;font-family:Mono;font-size:30px;letter-spacing:.3em;color:var(--amber)}#capit .n{position:relative;font-family:MontBlack;font-size:150px;line-height:1;margin-top:18px;letter-spacing:-.01em}#capit .s{position:relative;font-family:MontX;font-size:38px;color:#c9d4e6;margin-top:22px}#capit .bar{position:relative;width:220px;height:8px;background:var(--amber);margin-top:34px;transform-origin:0 0}.fv-capbg{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.16) saturate(1.1) blur(8px)}.fv-capa{position:absolute;left:90px;top:70px;width:1330px}.fv-capa .dt{display:inline-block;background:#fff;color:#05070d;font-family:MontBlack;font-size:40px;padding:8px 22px;border-radius:12px;margin-bottom:22px}.fv-capa .ln{font-family:MontBlack;line-height:.98;letter-spacing:-.01em;white-space:nowrap}.fv-capa .sb{font-family:MontX;font-size:38px;line-height:1.25;margin-top:20px;color:#dfe6f2}.fv-capa .rostos{display:flex;gap:18px;margin-top:34px}.fv-capa .rostos div{width:246px;height:138px;border-radius:14px;background:center/cover;border:3px solid rgba(255,255,255,.75);box-shadow:0 12px 40px rgba(0,0,0,.6)}.fv-thumb{position:absolute;left:90px;top:230px;width:720px;height:405px;border-radius:22px;background:center/100% no-repeat #111;border:4px solid var(--amber);box-shadow:0 24px 70px rgba(0,0,0,.6)}.fv-ftx{position:absolute;left:860px;top:290px;width:560px}.fv-ftx .rk{font-family:Mono;font-size:26px;letter-spacing:.2em;color:var(--amber)}.fv-ftx .nm{font-family:MontBlack;line-height:1.02;margin-top:12px}.fv-ftx .cn{font-family:MontX;font-size:28px;line-height:1.35;color:#c9d4e6;margin-top:18px}.fv-nk{position:absolute;left:90px;top:250px;width:1330px;font-family:Mono;font-size:30px;letter-spacing:.2em;color:#ffb3ad;text-transform:uppercase}.fv-nn{position:absolute;left:84px;top:300px;font-family:MontBlack;font-size:230px;line-height:1;white-space:nowrap;transform-origin:0 50%}.fv-nn small{font-size:.4em;margin-left:14px}.fv-nn i{font-style:normal;font-size:.45em;margin-right:12px;vertical-align:.25em}.fv-nn .seta{font-family:MontX;font-size:.55em;margin-left:20px;vertical-align:.2em}.fv-nl{position:absolute;left:90px;top:580px;width:1300px;font-family:MontX;font-size:44px;line-height:1.25}.fv-cit{position:absolute;left:90px;top:210px;width:1330px;min-height:420px;box-sizing:border-box;padding:40px 48px;border-radius:24px;background:var(--panel);border:1.5px solid var(--line);border-left:10px solid var(--amber)}.fv-cit .k{font-family:Mono;font-size:22px;letter-spacing:.24em;color:var(--amber)}.fv-cit .q{font-family:MontX;line-height:1.28;margin-top:18px}.fv-cit .q:before{content:"“";color:var(--amber);font-family:MontBlack;font-size:1.6em;line-height:0;vertical-align:-.42em;margin-right:8px}.fv-cit .w{font-family:Mono;font-size:22px;color:var(--dim);margin-top:26px;letter-spacing:.06em}.fv-graf{position:absolute;left:110px;top:300px;width:1250px;height:460px}.fv-graf .rot{position:absolute;left:0;top:-80px;font-family:MontX;font-size:34px;color:#c9d4e6}.fv-carimbo{position:absolute;left:880px;top:560px;border:9px solid;border-radius:16px;padding:12px 28px;font-family:MontBlack;font-size:82px;letter-spacing:.04em;background:rgba(5,7,13,.6)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}</style> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body><div class="rc-panel" role="region" aria-label="Ajustes de leitura" translate="no"><div class="rc-group" role="group" aria-label="Tema"><button type="button" class="rc-btn" data-arckhe-set-theme="papel">Papel</button><button type="button" class="rc-btn" data-arckhe-set-theme="sepia">Sepia</button><button type="button" class="rc-btn" data-arckhe-set-theme="escuro">Escuro</button></div> <div class="rc-group" role="group" aria-label="Fonte"><button type="button" class="rc-btn" data-arckhe-set-font="serif">Serif</button><button type="button" class="rc-btn" data-arckhe-set-font="sans">Sans</button><button type="button" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade máxima">Aa↹</button></div> <div class="rc-group" role="group" aria-label="Tamanho do texto"><button type="button" class="rc-btn" data-arckhe-set-fontscale="100">A</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="112">A+</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="125">A++</button></div> <div class="rc-group" role="group" aria-label="Largura da linha"><button type="button" class="rc-btn" data-arckhe-set-linewidth="62">Estreito</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="66">Medio</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="70">Largo</button></div></div> <div id="root" data-composition-id="main"> <div id="bg" class="full"><div class="bg-grad"></div><div id="bg-grid-wrap"><div id="bg-grid" style="transform:rotateX(62deg)"></div></div><svg id="stars" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div class="vignette"></div></div> <div id="cenas"></div> <div id="pipf"></div><div id="piptag"><b>NEI MALDANER</b> · ARCKHÉ</div> <div id="marca"></div> <div id="fonte"></div> <div id="leg"></div> <div id="capit"><div class="ft"></div><div class="k"></div><div class="n"></div><div class="s"></div><div class="bar"></div></div> </div> <script> const C = window.CENA;
 window.__timelines = {};
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -147,5 +76,45 @@ function desenhar(t) {
   LG.style.fontSize = '42px'; for (let f = 42; LG.scrollWidth > LG.clientWidth && f > 28; f -= 2) LG.style.fontSize = f + 'px';
 }
 window.render = t => new Promise(r => { desenhar(t); requestAnimationFrame(() => requestAnimationFrame(() => r(true))); });
-window.pronto = Promise.all([document.fonts.ready, ...imgs, ...bgs]).then(() => true);
-</script></body></html>
+window.pronto = Promise.all([document.fonts.ready, ...imgs, ...bgs]).then(() => true); </script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html> 
