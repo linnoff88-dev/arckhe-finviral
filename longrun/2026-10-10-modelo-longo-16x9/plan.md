@@ -1,4 +1,4 @@
-# Plano (reescrever, nêo acumular)
+# Plano (reescrever, não acumular)
 
 ## Estratégia atual
 <2–4 linhas>

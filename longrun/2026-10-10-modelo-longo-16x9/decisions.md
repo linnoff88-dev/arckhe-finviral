@@ -1,4 +1,4 @@
 # Decisões (só acrescentar)
 
-| data | decisêo | motivo | alternativa descartada |
+| data | decisão | motivo | alternativa descartada |
 |---|---|---|---|

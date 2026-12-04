@@ -709,7 +709,7 @@
  },
  {
   "id": "f7",
-  "fala": "Calma: nêo vira legal. A partir de dois mil e vinte e oito, o IBGE só passa a contar o que já acontece. E com o PIB maior, a dívida parece menor.",
+  "fala": "Calma: não vira legal. A partir de dois mil e vinte e oito, o IBGE só passa a contar o que já acontece. E com o PIB maior, a dívida parece menor.",
   "ini": 54.056,
   "fim": 64.15,
   "palavras": [
@@ -719,7 +719,7 @@
     "f": 54.456
    },
    {
-    "w": "nêo",
+    "w": "não",
     "t": 54.496,
     "f": 54.956
    },
@@ -852,7 +852,7 @@
  },
  {
   "id": "f8",
-  "fala": "E o Bruno Perini, número um da Anbima, mostrou outro caminho: comprou um apartamento em leilêo por setecentos e cinquenta mil e vendeu por um milhêo trezentos e sessenta.",
+  "fala": "E o Bruno Perini, número um da Anbima, mostrou outro caminho: comprou um apartamento em leilão por setecentos e cinquenta mil e vendeu por um milhão trezentos e sessenta.",
   "ini": 64.15,
   "fim": 74.866,
   "palavras": [
@@ -932,7 +932,7 @@
     "f": 70.75
    },
    {
-    "w": "leilêo",
+    "w": "leilão",
     "t": 70.75,
     "f": 71.13
    },
@@ -1093,7 +1093,7 @@
  },
  {
   "id": "f10",
-  "fala": "E no Os Economistas, o recado foi direto: se o Lula ganhar, o Brasil nêo vira Venezuela. Mas se mudar, o espaço pra subir é grande. Segundo turno: vinte e cinco de outubro.",
+  "fala": "E no Os Economistas, o recado foi direto: se o Lula ganhar, o Brasil não vira Venezuela. Mas se mudar, o espaço pra subir é grande. Segundo turno: vinte e cinco de outubro.",
   "ini": 81.999,
   "fim": 94.322,
   "palavras": [
@@ -1163,7 +1163,7 @@
     "f": 86.159
    },
    {
-    "w": "nêo",
+    "w": "não",
     "t": 86.159,
     "f": 86.339
    },
@@ -1334,7 +1334,7 @@
  },
  {
   "id": "f12",
-  "fala": "Enquanto o mercado discute eleiçêo, a inteligência artificial já está mudando o trabalho. Te prepara pra gestêo de agentes de IA: curso gratuito no ARCKHÉ ponto club.",
+  "fala": "Enquanto o mercado discute eleição, a inteligência artificial já está mudando o trabalho. Te prepara pra gestão de agentes de IA: curso gratuito no ARCKHÉ ponto club.",
   "ini": 100.033,
   "fim": 111.497,
   "palavras": [
@@ -1359,7 +1359,7 @@
     "f": 101.393
    },
    {
-    "w": "eleiçêo,",
+    "w": "eleição,",
     "t": 101.393,
     "f": 101.853
    },
@@ -1424,7 +1424,7 @@
     "f": 107.773
    },
    {
-    "w": "gestêo",
+    "w": "gestão",
     "t": 107.773,
     "f": 108.173
    },

@@ -2,14 +2,14 @@
 <html lang="pt-BR"><head>
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="cena.js"></script>
+<script src="https://linnoff88-dev.github.io/arckhe-finviral/motor/"></script>
 <style>
 :root{--red:#ff2a1f;--amb:#6C67BD;--grn:#2bff88;--blu:#5ec8ff;--ink:#0b0f14}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-family:Inter,sans-serif;color:#fff}
 /* fundo: miniatura do vídeo citado INTEIRA (16:9, sem corte nem zoom grande), no meio da tela escura */
 .fundo{position:absolute;inset:0;opacity:0}
-.fundo .desf{display:none} /* o preenchimento desfocado parecia esconder algo quando nêo havia texto (Nei, 10/10/2026): em volta fica o fundo escuro com a grade */
+.fundo .desf{display:none} /* o preenchimento desfocado parecia esconder algo quando não havia texto (Nei, 10/10/2026): em volta fica o fundo escuro com a grade */
 .fundo .nit{position:absolute;left:0;right:0;top:680px;height:608px;background:var(--img) center/contain no-repeat;filter:brightness(.45) saturate(1.05);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 #grade{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:60px 60px}
 #vinheta{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,.92) 0,rgba(5,8,12,.3) 360px,rgba(5,8,12,.35) 880px,rgba(5,8,12,.94) 1080px,rgba(5,8,12,.98) 1920px)}
@@ -51,12 +51,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-fam
 #graf{position:absolute;left:56px;right:56px;top:800px;height:300px;opacity:0}
 #graf svg{width:100%;height:100%;overflow:visible}
 #graf .rot{position:absolute;right:0;top:-6px;font:900 24px Inter;color:#c9d1db;letter-spacing:1px}
-/* miniatura grande do vídeo citado quando a fala nêo tem número nem gráfico (o meio da tela nêo fica vazio) */
+/* miniatura grande do vídeo citado quando a fala não tem número nem gráfico (o meio da tela não fica vazio) */
 #print{position:absolute;left:110px;right:110px;top:470px;aspect-ratio:16/9;border-radius:22px;border:5px solid var(--amb);background-size:cover;background-position:center;box-shadow:0 24px 70px rgba(0,0,0,.75);opacity:0}
 /* carimbo de polêmica */
 #carimbo{position:absolute;right:50px;top:700px;border:8px solid var(--red);color:var(--red);font:400 78px/1 'Archivo Black';padding:10px 24px;border-radius:14px;
  transform:rotate(-9deg) scale(1);opacity:0;background:rgba(5,8,12,.55);letter-spacing:2px}
-/* caixa de baixo à esquerda: citaçêo / itens / cta */
+/* caixa de baixo à esquerda: citação / itens / cta */
 #caixa{position:absolute;left:40px;right:470px;top:1290px;min-height:453px;background:rgba(14,18,24,.9);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 26px;opacity:0}
 #caixa .k{font:900 20px Inter;letter-spacing:2px;color:var(--amb);text-transform:uppercase;margin-bottom:12px}
 #caixa .q{font:900 38px/1.2 Inter}
@@ -80,7 +80,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-fam
 #fonte b{color:#fff}
 #leg{position:absolute;left:40px;right:40px;top:1112px;text-align:center;font:900 60px/1.1 Inter;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.95)}
 #leg span{margin:0 8px}
-/* manchete no topo quando a fala nêo tem ficha nem número (o topo nêo fica escuro e vazio) — Nei, 14/10/2026 */
+/* manchete no topo quando a fala não tem ficha nem número (o topo não fica escuro e vazio) — Nei, 14/10/2026 */
 #manchete{position:absolute;left:56px;right:56px;top:200px;opacity:0}
 #manchete .k{font:900 32px Inter;letter-spacing:3px;color:var(--amb);margin-bottom:10px}
 #manchete .t{font:400 118px/0.98 'Archivo Black';letter-spacing:-2px;text-shadow:0 8px 40px rgba(0,0,0,.8)}
@@ -90,7 +90,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-fam
 #indice div.i{font:900 32px/1.3 Inter;opacity:.28;margin-bottom:6px}
 #indice div.i b{color:var(--amb);margin-right:10px}
 #indice div.i.on{opacity:1}
-/* cartêo de virada: 1 s de tela cheia entre assuntos e antes da pergunta (a voz para, a trilha segue) */
+/* cartão de virada: 1 s de tela cheia entre assuntos e antes da pergunta (a voz para, a trilha segue) */
 #virada{position:absolute;inset:0;z-index:50;background:#05080c;display:flex;flex-direction:column;justify-content:center;padding:0 70px;opacity:0}
 #virada .k{font:900 40px Inter;letter-spacing:4px;color:var(--amb);margin-bottom:22px}
 #virada .t{font:400 128px/0.98 'Archivo Black';letter-spacing:-2px}
@@ -189,18 +189,18 @@ if(C.avatar){ if(C.avatar.img) $('avbox').firstElementChild.style.backgroundImag
 const imgs=[...(C.fundos||[]).map(f=>f.img),C.avatar&&C.avatar.img,...(C.fichas||[]).map(f=>f.foto)].filter(Boolean);
 const preload=imgs.map(s=>{const im=new Image();im.src=s;return im.decode().catch(()=>{});});
 
-// título grande do hero nêo pode estourar a largura ("EMAGRECEDORAS" saía cortado): reduz a fonte até caber
+// título grande do hero não pode estourar a largura ("EMAGRECEDORAS" saía cortado): reduz a fonte até caber
 function caber(H){H.querySelectorAll('.t1,.t2,.t3,.t5').forEach(e=>{let px=parseFloat(getComputedStyle(e).fontSize);
   while(e.scrollWidth>e.clientWidth+2&&px>40){px-=4;e.style.fontSize=px+'px';}});
-  // e nêo pode descer até a legenda (#leg em 1112px): título de 3 linhas + faixa de chamada punham as miniaturas embaixo dela
+  // e não pode descer até a legenda (#leg em 1112px): título de 3 linhas + faixa de chamada punham as miniaturas embaixo dela
   H.style.transform='none'; const u=H.lastElementChild; if(!u) return;
   const fundo=u.getBoundingClientRect().bottom, topo=H.getBoundingClientRect().top+40, lim=1090;
   if(fundo>lim){H.style.transformOrigin='50% 0';H.style.transform=`scale(${Math.max(.7,(lim-topo)/(fundo-topo))})`;}}
-// virada de folha: 1ª metade a tela atual (congelada) vira e mostra o cartêo; 2ª metade o cartêo vira e mostra o assunto
+// virada de folha: 1ª metade a tela atual (congelada) vira e mostra o cartão; 2ª metade o cartão vira e mostra o assunto
 const VA=.65, VC=.65, PRONTA=.3; const giro=x=>.5-.5*Math.cos(Math.PI*clamp(x));
 function desenhar(t){
   const v=ativo(C.viradas,t), P=$('pagina'), V=$('virada');
-  // logo depois da virada, a página nova fica parada 0,3 s (é o estado que apareceu por baixo do cartêo)
+  // logo depois da virada, a página nova fica parada 0,3 s (é o estado que apareceu por baixo do cartão)
   const vp=(C.viradas||[]).find(x=>t>x.fim&&t<x.fim+PRONTA);
   if(VOO){VOO.style.visibility='';VOO=null;} $('voo').style.opacity=0;
   if(!v){ cena(vp?vp.fim+PRONTA:t); P.style.transform=''; P.style.zIndex=2; P.querySelector('.sombra').style.opacity=0; V.style.opacity=0; return; }
@@ -214,7 +214,7 @@ function desenhar(t){
     V.style.zIndex=3; const im=V.querySelector('.im'), ft=$('ficha').querySelector('.ft');
     V.style.transform=''; const W=$('voo');
     if(im&&ft&&$('ficha').style.opacity>.5){
-      // a imagem do cartêo se solta e encolhe até a miniatura do influenciador no topo, enquanto o cartêo vira (Nei, 14/10/2026)
+      // a imagem do cartão se solta e encolhe até a miniatura do influenciador no topo, enquanto o cartão vira (Nei, 14/10/2026)
       const a=im.getBoundingClientRect(), b=ft.getBoundingClientRect(); im.style.visibility='hidden';
       W.style.backgroundImage=`url('${v.img}')`; Object.assign(W.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',opacity:1});
       W.style.transform=`translate(${(b.left-a.left)*k}px,${(b.top-a.top)*k}px) scale(${lerp(1,b.width/a.width,k)},${lerp(1,b.height/a.height,k)})`;
@@ -293,7 +293,7 @@ function cena(t){
   const LG=$('leg'); LG.style.fontSize='60px'; for(let fs=60;LG.scrollWidth>LG.clientWidth&&fs>34;fs-=2) LG.style.fontSize=fs+'px';
 }
 window.render=t=>new Promise(r=>{desenhar(t);requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)));});
-// fonte só baixa quando usada: carregar antes do 1º quadro, senêo o caber() mede com a fonte de reserva
+// fonte só baixa quando usada: carregar antes do 1º quadro, senão o caber() mede com a fonte de reserva
 const fontes=["400 132px 'Archivo Black'","700 40px Inter","900 44px Inter","500 40px Inter"].map(f=>document.fonts.load(f).catch(()=>0));
 window.pronto=Promise.all([document.fonts.ready,...fontes,...preload]).then(()=>true);
 </script></body></html>
